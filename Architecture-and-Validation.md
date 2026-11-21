@@ -1,0 +1,32 @@
+# Trophic-Hearth — Architecture, Modules & Validation
+
+**Version**: `0.9.3`  
+**Repository**: `crvscience-trophic-hearth`
+
+## Source Modules (`src/`)
+- `src/app.rs`
+- `src/audio.rs`
+- `src/events.rs`
+- `src/icon.rs`
+- `src/lib.rs`
+- `src/main.rs`
+- `src/models_3d.rs`
+- `src/organisms.rs`
+- `src/persistence.rs`
+- `src/pheromone.rs`
+- `src/physics.rs`
+- `src/renderer.rs`
+- `src/trophic.rs`
+- `src/world.rs`
+
+## Test Suites (`tests/`)
+- `tests/simulation_tests.rs`
+
+## Preprints & Documentation
+- Preprint PDF: `Preprints/crv-science-public-apps-network.pdf`
+- Preprint PDF: `Preprints/trophic-hearth-3d-ecosystem-diorama.pdf`
+
+## Standard Build & Test
+```bash
+cargo test --release
+```
