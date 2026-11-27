@@ -6,6 +6,7 @@
 ## Source Modules (`src/`)
 - `src/app.rs`
 - `src/audio.rs`
+- `src/cascade_sweep.rs`
 - `src/events.rs`
 - `src/icon.rs`
 - `src/lib.rs`
