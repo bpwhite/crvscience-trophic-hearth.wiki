@@ -17,6 +17,7 @@
 - `src/pheromone.rs`
 - `src/physics.rs`
 - `src/renderer.rs`
+- `src/stability.rs`
 - `src/trophic.rs`
 - `src/world.rs`
 
