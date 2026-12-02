@@ -7,6 +7,7 @@
 - `src/app.rs`
 - `src/audio.rs`
 - `src/cascade_sweep.rs`
+- `src/enrichment.rs`
 - `src/events.rs`
 - `src/icon.rs`
 - `src/lib.rs`
