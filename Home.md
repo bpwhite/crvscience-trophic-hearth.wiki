@@ -76,6 +76,10 @@ cargo run --release -- ena-audit --format files --out exports
 cargo run --release -- press-audit --format table
 cargo run --release -- press-audit --format files --out exports
 
+# Run Stochastic Lyapunov Variance (J Sigma + Sigma J^T = -Q), Portfolio Synchrony & Pulse-Shock Resilience Audit
+cargo run --release -- resilience-audit --shock-frac 0.40 --seconds 24 --format table
+cargo run --release -- resilience-audit --shock-frac 0.40 --seconds 24 --format files --out exports
+
 # Render an offscreen 1600x1000 PNG screenshot (1=Tidepool, 2=Coral Reef, 3=Vent)
 cargo run --release -- --headless-screenshot validation/headless_screenshot.png --screenshot-view 1
 
@@ -130,6 +134,7 @@ All single-key shortcuts are guarded by `!ctx.wants_keyboard_input()`, so typing
 | `enrichment-sweep` | `--delta-temp-c 0.0 --seconds 24` | Run Paradox of Enrichment (`0.6x–2.8x` GPP) & Q10 thermal warming (`Q10_prod=1.4` vs `Q10_cons=2.0`) bifurcation sweep (`table`/`json`/`csv`/`files`) |
 | `ena-audit` | `--format table` | Compute Ulanowicz Ecological Network Analysis (`TST`, `AMI`, Ascendency `A`, Overhead `Phi`, `A/C`, Robustness), Leontief Finn Cycling Index (`FCI`), & apex trophic position (`table`/`json`/`csv`/`files`) |
 | `press-audit` | `--format table` | Compute Bender–Case–Gilpin Press Perturbation Net Community Effect Matrix (`-J^-1`), Yodzis indirect-to-direct pathway ratio, top-down/bottom-up control ratio & Libralato/Power keystone leverage (`table`/`json`/`csv`/`files`) |
+| `resilience-audit` | `--shock-frac 0.40 --seconds 24 --format table` | Compute continuous-time Stochastic Lyapunov covariance (`J Σ + Σ J^T = -Q`), Ives variance amplification, Loreau–de Mazancourt portfolio synchrony (`φ`), and Holling/Neubert–Caswell finite-amplitude `L1`/`L4` pulse-shock recovery (`table`/`json`/`csv`/`files`) |
 
 ---
 
@@ -141,7 +146,7 @@ All single-key shortcuts are guarded by `!ctx.wants_keyboard_input()`, so typing
 
 | Module / Asset | Responsibility |
 | :--- | :--- |
-| `src/trophic.rs`, `src/stability.rs`, `src/enrichment.rs`, `src/ena.rs`, `src/press_audit.rs` | 9 `BiomeKind` definitions, diurnal atmosphere/PAR/PSU telemetry, coupled Rosenzweig-MacArthur ODEs, `6x6` Jacobian Hessenberg-QR spectrum, Neubert–Caswell reactivity, Paradox of Enrichment + Q10 bifurcation, Ulanowicz ENA / Finn Cycling Index, and Press Perturbation Matrix (`-J^-1`) / Keystone Leverage analyzer |
+| `src/trophic.rs`, `src/stability.rs`, `src/enrichment.rs`, `src/ena.rs`, `src/press_audit.rs`, `src/resilience_audit.rs` | 9 `BiomeKind` definitions, diurnal atmosphere/PAR/PSU telemetry, coupled Rosenzweig-MacArthur ODEs, `6x6` Jacobian Hessenberg-QR spectrum, Neubert–Caswell reactivity, Paradox of Enrichment + Q10 bifurcation, Ulanowicz ENA / Finn Cycling Index, Press Perturbation Matrix (`-J^-1`) / Keystone Leverage, and Stochastic Lyapunov / Holling Pulse-Shock Resilience analyzer |
 | `src/world.rs` | Biome constructors, ethological state machines, stochastic events, spatial nutrient/pheromone coupling |
 | `src/renderer.rs` | Smooth `DioramaCamera` preset interpolation, PAR-gated caustics/depth shading, producer-anchored flux arcs, `hitboxes` |
 | `src/app.rs` | `eframe`/`egui` workbench, focus-guarded hotkeys, `F1` Controls & Biome modal, `L1`–`L4` Keystone Sparkline, `rfd` dialogs |
@@ -175,7 +180,7 @@ Baseline validation artifacts stored in `validation/trophic_hearth_validation_su
 | `validation/headless_screenshot_2.png` | View `2` (`IndoPacificCoralReef`), `1600x1000` RGBA PNG, `312,673` bytes |
 | `validation/headless_screenshot_3.png` | View `3` (`DeepSeaHydrothermalVent`), `1600x1000` RGBA PNG, `245,512` bytes |
 | Baseline Summary JSON (`validation/trophic_hearth_validation_summary.json`) | `14` unit/integration tests (`14 passed; 0 failed`) in baseline snapshot |
-| Post-Upgrade `cargo test --release` (`src/lib.rs` + `src/main.rs` + `tests/simulation_tests.rs`) | `45` passed (`10` lib + `7` CLI unit + `28` integration), `0` failed, `0` ignored (`0` compiler warnings) |
+| Post-Upgrade `cargo test --release` (`src/lib.rs` + `src/main.rs` + `tests/simulation_tests.rs`) | `48` passed (`12` lib + `8` CLI unit + `28` integration), `0` failed, `0` ignored (`0` compiler warnings) |
 
 ---
 

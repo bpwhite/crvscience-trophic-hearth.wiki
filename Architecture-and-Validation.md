@@ -20,6 +20,7 @@
 - `src/physics.rs`
 - `src/press_audit.rs`
 - `src/renderer.rs`
+- `src/resilience_audit.rs`
 - `src/stability.rs`
 - `src/trophic.rs`
 - `src/world.rs`
