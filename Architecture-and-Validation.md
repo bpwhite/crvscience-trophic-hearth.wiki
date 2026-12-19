@@ -7,6 +7,7 @@
 - `src/app.rs`
 - `src/audio.rs`
 - `src/cascade_sweep.rs`
+- `src/ena.rs`
 - `src/enrichment.rs`
 - `src/events.rs`
 - `src/icon.rs`
@@ -17,6 +18,7 @@
 - `src/persistence.rs`
 - `src/pheromone.rs`
 - `src/physics.rs`
+- `src/press_audit.rs`
 - `src/renderer.rs`
 - `src/stability.rs`
 - `src/trophic.rs`
