@@ -22,6 +22,7 @@
 - `src/renderer.rs`
 - `src/resilience_audit.rs`
 - `src/stability.rs`
+- `src/stoichiometry_audit.rs`
 - `src/trophic.rs`
 - `src/world.rs`
 
